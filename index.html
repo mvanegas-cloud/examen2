@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taylor Swift | The Eras Tour</title>
+    <style>
+        /* Variables de Colores Temáticos */
+        :root {
+            --bg-dark: #0f172a;
+            --text-light: #f8fafc;
+            --accent-gold: #f59e0b; /* Fearless */
+            --accent-red: #ef4444;  /* Red */
+            --accent-cyan: #06b6d4; /* 1989 */
+            --accent-pink: #ec4899; /* Lover */
+            --accent-midnight: #6366f1; /* Midnights */
+            --accent-ttpd: #a8a29e; /* TTPD */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Encabezado / Navegación */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #ec4899, #8b5cf6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-pink);
+        }
+
+        /* Sección Hero */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(15,23,42,1)), 
+                        url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(45deg, var(--accent-pink), var(--accent-midnight));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.6);
+        }
+
+        /* Secciones Principales */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-pink);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid de las Eras */
+        .eras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .era-card {
+            background-color: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .era-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .era-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .era-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .era-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .era-info p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        /* Borde con color personalizado para cada Era */
+        .fearless { border-top: 5px solid var(--accent-gold); }
+        .red { border-top: 5px solid var(--accent-red); }
+        .era-1989 { border-top: 5px solid var(--accent-cyan); }
+        .lover { border-top: 5px solid var(--accent-pink); }
+        .midnights { border-top: 5px solid var(--accent-midnight); }
+        .ttpd { border-top: 5px solid var(--accent-ttpd); }
+
+        /* Estilo de Reproductor Musical / Enlaces */
+        .music-section {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .links-list {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            color: #f8fafc;
+            background-color: #334155;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-pink);
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #090d16;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav a {
+                margin: 0 0.5rem;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TAYLOR SWIFT</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#eras">Las Eras</a>
+            <a href="#musica">Música</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h2>Un Viaje por sus Eras</h2>
+        <p>Explora la evolución musical y estética de una de las artistas más influyentes de la industria musical.</p>
+        <a href="#eras" class="btn">Descubrir Eras</a>
+    </section>
+
+    <section id="eras" class="container">
+        <h2 class="section-title">Discografía Destacada</h2>
+        <div class="eras-grid">
+
+            <div class="era-card fearless">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=600&auto=format&fit=crop" alt="Fearless Era">
+                <div class="era-info">
+                    <h3>Fearless (TV)</h3>
+                    <p>El álbum que la catapultó a la fama internacional con clásicos del country pop como <em>Love Story</em> y <em>You Belong With Me</em>.</p>
+                </div>
+            </div>
+
+            <div class="era-card red">
+                <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=600&auto=format&fit=crop" alt="Red Era">
+                <div class="era-info">
+                    <h3>RED (TV)</h3>
+                    <p>Una montaña rusa de emociones en tonos rojos. Transición hacia el pop con éxitos como <em>All Too Well (10 Minute Version)</em>.</p>
+                </div>
+            </div>
+
+            <div class="era-card era-1989">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=600&auto=format&fit=crop" alt="1989 Era">
+                <div class="era-info">
+                    <h3>1989 (TV)</h3>
+                    <p>Su renacimiento pop absoluto. Producción brillante, estética synth-pop de los años 80 y éxitos inolvidables como <em>Style</em> y <em>Blank Space</em>.</p>
+                </div>
+            </div>
+
+            <div class="era-card lover">
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop" alt="Lover Era">
+                <div class="era-info">
+                    <h3>Lover</h3>
+                    <p>Una celebración del amor en tonos pastel. Himnos románticos y coloridos como <em>Cruel Summer</em> y <em>Lover</em>.</p>
+                </div>
+            </div>
+
+            <div class="era-card midnights">
+                <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=600&auto=format&fit=crop" alt="Midnights Era">
+                <div class="era-info">
+                    <h3>Midnights</h3>
+                    <p>Las historias de 13 noches de desvelo esparcidas a lo largo de su vida. Sonidos conceptuales y nocturnos como <em>Anti-Hero</em>.</p>
+                </div>
+            </div>
+
+            <div class="era-card ttpd">
+                <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=600&auto=format&fit=crop" alt="TTPD Era">
+                <div class="era-info">
+                    <h3>The Tortured Poets Department</h3>
+                    <p>Una obra lírica íntima y reflexiva. Una exploración de la poesía, el desamor y la vulnerabilidad en tonos monocromáticos.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="musica" class="container">
+        <div class="music-section">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Escucha a Taylor Swift</h2>
+            <p>Accede directamente a sus plataformas oficiales para disfrutar de toda su discografía:</p>
+            <div class="links-list">
+                <a href="https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02" target="_blank" class="social-link">Spotify</a>
+                <a href="https://music.apple.com/us/artist/taylor-swift/159260351" target="_blank" class="social-link">Apple Music</a>
+                <a href="https://www.youtube.com/channel/UCqECaJ8Gagnn7YCbPEzWH6g" target="_blank" class="social-link">YouTube</a>
+                <a href="https://www.taylorswift.com" target="_blank" class="social-link">Sitio Oficial</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; Sitio web tributo a Taylor Swift. Creado con HTML y CSS.</p>
+    </footer>
+
+</body>
+</html>
